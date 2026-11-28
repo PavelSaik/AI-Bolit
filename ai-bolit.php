@@ -9,6 +9,13 @@
 //
 // This fork is maintained by Pavel Sayk — ya@palpalych.ru — https://palpalych.ru/
 ///////////////////////////////////////////////////////////////////////////
+define('AI_VERSION', '1.0.0');
+
+if (PHP_SAPI === 'cli' && $argc === 2 && $argv[1] === '--version') {
+    echo 'AI-Bolit ' . AI_VERSION . PHP_EOL;
+    exit(0);
+}
+
 ini_set('memory_limit', '1G');
 ini_set('xdebug.max_nesting_level', 500);
 
@@ -997,7 +1004,6 @@ if (!(function_exists("file_put_contents") && is_callable("file_put_contents")))
     exit;
 }
 
-define('AI_VERSION', '20181117-2210');
 
 ////////////////////////////////////////////////////////////////////////////
 
@@ -1758,6 +1764,7 @@ Current default path is: {$defaults['path']}
   -g, --hander=FILE    		External php handler for different events, full path to php file required.
       --cmd="command [args...]"	Run command after scanning
 
+      --version                 Display the AI-Bolit fork version and exit
       --help           		Display this help and exit
 
 * Mandatory arguments listed below are required for both full and short way of usage.
