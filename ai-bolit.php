@@ -2931,9 +2931,6 @@ function UnwrapObfu($par_Content) {
     $par_Content = preg_replace('/[\'"]\s*?\.+\s*?[\'"]/smi', '', $par_Content);
     $par_Content = preg_replace('/[\'"]\s*?\++\s*?[\'"]/smi', '', $par_Content);
     
-    $content = str_replace('<?$', '<?php$', $content);
-    $content = str_replace('<?php', '<?php ', $content);
-    
     return $par_Content;
 }
 
@@ -4178,6 +4175,7 @@ if (file_exists($g_AiBolitAbsolutePath . "/ai-bolit.sig")) {
 
 QCR_Debug();
 
+$g_IgnoredExt = [];
 $defaults['skip_ext'] = strtolower(trim($defaults['skip_ext']));
 if ($defaults['skip_ext'] != '') {
     $g_IgnoredExt = explode(',', $defaults['skip_ext']);
