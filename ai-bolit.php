@@ -1065,6 +1065,13 @@ $g_SpecificExt = false;
 
 $g_UpdatedJsonLog    = 0;
 $g_NotRead           = array();
+$g_Redirect          = array();
+$g_CriticalPHP       = array();
+$g_BigFiles          = array();
+$g_AdwareList        = array();
+$g_EmptyLink         = array();
+$g_Doorway           = array();
+$g_WarningPHP        = array(array(), array());
 $g_FileInfo          = array();
 $g_Iframer           = array();
 $g_PHPCodeInside     = array();
@@ -1640,11 +1647,12 @@ function printProgress($num, &$par_File) {
     $total_files  = $GLOBALS['g_FoundTotalFiles'];
     $elapsed_time = microtime(true) - START_TIME;
     $percent      = number_format($total_files ? $num * 100 / $total_files : 0, 1);
-    $stat         = '';
+    $stat            = '';
+    $elapsed_seconds = round($elapsed_time, 0);
+    $left_files      = $total_files - $num;
+    $left_time       = 0;
     if ($elapsed_time >= 1) {
-        $elapsed_seconds = round($elapsed_time, 0);
-        $fs              = floor($num / $elapsed_seconds);
-        $left_files      = $total_files - $num;
+        $fs = floor($num / $elapsed_seconds);
         if ($fs > 0) {
             $left_time = ($left_files / $fs); //ceil($left_files / $fs);
             $stat      = ' [Avg: ' . round($fs, 2) . ' files/s' . ($left_time > 0 ? ' Left: ' . seconds2Human($left_time) : '') . '] [Mlw:' . (count($g_CriticalPHP) + count($g_Base64)) . '|' . (count($g_CriticalJS) + count($g_Iframer) + count($g_Phishing)) . ']';
@@ -4361,7 +4369,7 @@ if (AI_HOSTER) {
     $g_EmptyLink             = array();
     $g_HeuristicType         = array();
     $g_HeuristicDetected     = array();
-    $g_WarningPHP            = array();
+    $g_WarningPHP            = array(array(), array());
     $g_AdwareList            = array();
     $g_Phishing              = array();
     $g_PHPCodeInside         = array();
