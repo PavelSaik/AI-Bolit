@@ -1,23 +1,13 @@
 <?php
 ///////////////////////////////////////////////////////////////////////////
-// Version: SOME_VERSION
-// Created and developed by Greg Zemskov, Revisium Company
-// Email: audit@revisium.com, http://revisium.com/ai/
-
-// Commercial usage is not allowed without a license purchase or written permission of the author
-// Source code and signatures usage is not allowed
-
+// Based on AI-Bolit by Greg Zemskov, Revisium Company
+// Original project: http://revisium.com/ai/
 // Certificated in Federal Institute of Industrial Property in 2012
 // http://revisium.com/ai/i/mini_aibolit.jpg
-
-////////////////////////////////////////////////////////////////////////////
-// Запрещено использование скрипта в коммерческих целях без приобретения лицензии.
-// Запрещено использование исходного кода скрипта и сигнатур.
 //
-// По вопросам приобретения лицензии обращайтесь в компанию "Ревизиум": http://www.revisium.com
-// audit@revisium.com
-// На скрипт получено авторское свидетельство в Роспатенте
-// http://revisium.com/ai/i/mini_aibolit.jpg
+// The original project was discontinued. Revisium has since merged with Infinity360.
+//
+// This fork is maintained by Pavel Sayk — ya@palpalych.ru — https://palpalych.ru/
 ///////////////////////////////////////////////////////////////////////////
 ini_set('memory_limit', '1G');
 ini_set('xdebug.max_nesting_level', 500);
@@ -30,6 +20,16 @@ define('SHORT_PHP_TAG', strtolower(ini_get('short_open_tag')) == 'on' || strtolo
 // Впишите вместо put_any_strong_password_here сложный пароль	 
 
 define('PASS', '????????????????');
+
+// ---- Notifications after scan completes ----
+// Telegram: get token from @BotFather, chat_id from @userinfobot (or channel @username / numeric ID)
+define('TELEGRAM_BOT_TOKEN', '');
+define('TELEGRAM_CHAT_ID',   '');
+
+// Email fallback: used when Telegram is not configured (requires working mail() on the server)
+define('NOTIFY_EMAIL',      '');  // e.g. 'you@example.com'
+define('NOTIFY_EMAIL_FROM', '');  // e.g. 'aibolit@yourserver.com', leave empty for auto
+// ---- End notifications ----
 
 //////////////////////////////////////////////////////////////////////////
 
@@ -299,27 +299,9 @@ HTML_FOOTER;
     define('AI_STR_086', "Удаленные каталоги");
     define('AI_STR_087', "Изменения в файловой структуре");
     
-    $l_Offer = <<<OFFER
-    <div>
-	 <div class="crit" style="font-size: 17px; margin-bottom: 20px"><b>Внимание! Наш сканер обнаружил подозрительный или вредоносный код</b>.</div> 
-	 <p>Возможно, ваш сайт был взломан. Рекомендуем срочно <a href="https://revisium.com/ru/order/#fform" target=_blank>проконсультироваться со специалистами</a> по данному отчету.</p>
-	 <p><hr size=1></p>
-	 <p>Рекомендуем также проверить сайт бесплатным <b><a href="https://rescan.pro/?utm=aibolit" target=_blank>онлайн-сканером ReScan.Pro</a></b>.</p>
-	 <p><hr size=1></p>
-         <div class="caution">@@CAUTION@@</div>
-    </div>
-OFFER;
-    
-    $l_Offer2 = <<<OFFER2
-	   <b>Наши продукты:</b><br/>
-              <ul>
-               <li style="margin-top: 10px"><font color=red><sup>[new]</sup></font><b><a href="https://revisium.com/ru/products/antivirus_for_ispmanager/" target=_blank>Антивирус для ISPmanager Lite</a></b> &mdash;  сканирование и лечение сайтов прямо в панели хостинга</li>
-               <li style="margin-top: 10px"><b><a href="https://revisium.com/ru/blog/revisium-antivirus-for-plesk.html" target=_blank>Антивирус для Plesk</a> Onyx 17.x</b> &mdash;  сканирование и лечение сайтов прямо в панели хостинга</li>
-               <li style="margin-top: 10px"><b><a href="https://cloudscan.pro/ru/" target=_blank>Облачный антивирус CloudScan.Pro</a> для веб-специалистов</b> &mdash; лечение сайтов в один клик</li>
-               <li style="margin-top: 10px"><b><a href="https://revisium.com/ru/antivirus-server/" target=_blank>Антивирус для сервера</a></b> &mdash; для хостин-компаний, веб-студий и агентств.</li>
-              </ul>  
-	</div>
-OFFER2;
+    // TODO: offer block (placeholder for future content)
+    $l_Offer  = '';
+    $l_Offer2 = '';
     
 } else {
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -431,27 +413,9 @@ HTML_FOOTER;
     define('AI_STR_086', "Deleted directories");
     define('AI_STR_087', "Integrity Check Report");
     
-    $l_Offer = <<<HTML_OFFER_EN
-<div>
- <div class="crit" style="font-size: 17px;"><b>Attention! The scanner has detected suspicious or malicious files.</b></div> 
- <br/>Most likely the website has been compromised. Please, <a href="https://revisium.com/en/contacts/" target=_blank>contact web security experts</a> from Revisium to check the report or clean the malware.
- <p><hr size=1></p>
- Also check your website for viruses with our free <b><a href="http://rescan.pro/?en&utm=aibo" target=_blank>online scanner ReScan.Pro</a></b>.
-</div>
-<br/>
-<div>
-   Revisium contacts: <a href="mailto:ai@revisium.com">ai@revisium.com</a>, <a href="https://revisium.com/en/contacts/">https://revisium.com/en/home/</a>
-</div>
-<div class="caution">@@CAUTION@@</div>
-HTML_OFFER_EN;
-    
-    $l_Offer2 = '<b>Special Offers:</b><br/>
-              <ul>
-               <li style="margin-top: 10px"><font color=red><sup>[new]</sup></font><b><a href="http://ext.plesk.com/packages/b71916cf-614e-4b11-9644-a5fe82060aaf-revisium-antivirus">Antivirus for Plesk Onyx</a></b> hosting panel with one-click malware cleanup and scheduled website scanning.</li>
-               <li style="margin-top: 10px"><font color=red></font><b><a href="https://www.ispsystem.com/addons-modules/revisium">Antivirus for ISPmanager Lite</a></b> hosting panel with one-click malware cleanup and scheduled website scanning.</li>
-               <li style="margin-top: 10px">Professional malware cleanup and web-protection service with 6 month guarantee for only $99 (one-time payment): <a href="https://revisium.com/en/home/#order_form">https://revisium.com/en/home/</a>.</li>
-              </ul>  
-	</div>';
+    // TODO: offer block (placeholder for future content)
+    $l_Offer  = '';
+    $l_Offer2 = '';
     
     define('AI_STR_080', "Notice! Some of detected files may not contain malicious code. Scanner tries to minimize a number of false positives, but sometimes it's impossible, because same piece of code may be used either in malware or in normal scripts.");
 }
@@ -502,25 +466,20 @@ $l_Template = <<<MAIN_PAGE
  
  .line_no
  {
-   -webkit-border-radius: 4px;
-   -moz-border-radius: 4px;
    border-radius: 4px;
 
    background: #DAF2C1;
    padding: 2px 5px 2px 5px;
-   margin: 0 5px 0 5px;
+   margin: 0 5px;
  }
  
  .credits_header 
  {
-  -webkit-border-radius: 4px;
-   -moz-border-radius: 4px;
    border-radius: 4px;
-
    background: #F2F2F2;
    padding: 10px;
    font-size: 11px;
-    margin: 0 0 10px 0;
+    margin: 0 0 10px;
  }
  
  .marker
@@ -528,14 +487,14 @@ $l_Template = <<<MAIN_PAGE
     color: #FF0090;
 	font-weight: 100;
 	background: #FF0090;
-	padding: 2px 0px 2px 0px;
+	padding: 2px 0;
 	width: 2px;
  }
  
  .title
  {
    font-size: 24px;
-   margin: 20px 0 10px 0;
+   margin: 20px 0 10px;
    color: #9CA9D1;
 }
 
@@ -550,7 +509,7 @@ $l_Template = <<<MAIN_PAGE
   font-size: 12px;
   border-bottom: 1px solid #F0F0F0;
   font-weight: 700;
-  padding: 10px 0 10px 0;
+  padding: 10px 0;
 }
  
 .crit, .vir
@@ -565,7 +524,7 @@ $l_Template = <<<MAIN_PAGE
 
 .spacer
 {
-   margin: 0 0 50px 0;
+   margin: 0 0 50px;
    clear:both;
 }
 
@@ -581,8 +540,6 @@ $l_Template = <<<MAIN_PAGE
 
 .offer
 {
-  -webkit-border-radius: 4px;
-   -moz-border-radius: 4px;
    border-radius: 4px;
 
    width: 500px;
@@ -596,8 +553,6 @@ $l_Template = <<<MAIN_PAGE
 
 .offer2
 {
-  -webkit-border-radius: 4px;
-   -moz-border-radius: 4px;
    border-radius: 4px;
 
    width: 500px;
@@ -661,7 +616,7 @@ HR {
 {
    font-family: Calibri;
    font-size: 12px;
-   margin: 10px 10px 10px 0px;
+   margin: 10px 10px 10px 0;
 }
 
 .crit .details
@@ -681,8 +636,6 @@ HR {
   text-decoration: none;
   padding: 2px;
   background: #E5CEDE;
-  -webkit-border-radius: 7px;
-   -moz-border-radius: 7px;
    border-radius: 7px;
 }
 
@@ -693,8 +646,8 @@ HR {
 
 .ctd
 {
-   margin: 10px 0px 10px 0;
-   align:center;
+   margin: 10px 0 10px 0;
+   text-align:center;
 }
 
 .ctd A 
@@ -710,8 +663,7 @@ HR {
 
 .note_vir
 {
-   margin: 10px 0 10px 0;
-   //padding: 10px;
+   margin: 10px 0;
    color: #FF4F4F;
    font-size: 15px;
    font-weight: 700;
@@ -721,7 +673,7 @@ HR {
 
 .note_warn
 {
-   margin: 10px 0 10px 0;
+   margin: 10px 0;
    color: #F6B700;
    font-size: 15px;
    font-weight: 700;
@@ -730,7 +682,7 @@ HR {
 
 .note_int
 {
-   margin: 10px 0 10px 0;
+   margin: 10px 0;
    color: #60b5d6;
    font-size: 15px;
    font-weight: 700;
@@ -742,11 +694,8 @@ HR {
   color: #FFF;
   text-decoration: none;
   background: #E5CEDE;
-  -webkit-border-radius: 7px;
-   -moz-border-radius: 7px;
    border-radius: 7px;
-
-  margin: 10px 0 10px 0px;   
+  margin: 10px 0;   
   padding: 10px;
 }
 
@@ -755,7 +704,7 @@ HR {
 {
   color: #EF7B75;
   text-decoration: none;
-  margin: 20px 0 0px 0px;   
+  margin: 20px 0 0;   
   font-size: 12px;
 }
 
@@ -764,11 +713,9 @@ HR {
   color: #303030;
   text-decoration: none;
   background: #F4F4F4;
-  -webkit-border-radius: 7px;
-   -moz-border-radius: 7px;
    border-radius: 7px;
 
-  margin: 80px 0 10px 0px;   
+  margin: 80px 0 10px;   
   padding: 10px;
 }
 
@@ -777,11 +724,9 @@ HR {
   color: #303030;
   text-decoration: none;
   background: #94DDDB;
-  -webkit-border-radius: 7px;
-   -moz-border-radius: 7px;
    border-radius: 7px;
 
-  margin: 10px 0 10px 0px;   
+  margin: 10px 0;   
   padding: 10px;
   font-size: 12px;
 }
@@ -4747,12 +4692,7 @@ if (function_exists('memory_get_peak_usage')) {
 
 $l_Template = str_replace('@@WARN_QUICK@@', ((SCAN_ALL_FILES || $g_SpecificExt) ? '' : AI_STR_045), $l_Template);
 
-if ($l_ShowOffer) {
-    $l_Template = str_replace('@@OFFER@@', $l_Offer, $l_Template);
-} else {
-    $l_Template = str_replace('@@OFFER@@', AI_STR_002, $l_Template);
-}
-
+$l_Template = str_replace('@@OFFER@@',  $l_Offer,  $l_Template);
 $l_Template = str_replace('@@OFFER2@@', $l_Offer2, $l_Template);
 
 $l_Template = str_replace('@@CAUTION@@', AI_STR_003, $l_Template);
@@ -4894,10 +4834,90 @@ if (function_exists('aibolit_onComplete')) {
     aibolit_onComplete($code, $stat);
 }
 
+sendTelegramNotification($code, $stat, $defaults['path']);
+
 stdOut('Exit code ' . $code);
 exit($code);
 
 ############################################# END ###############################################
+
+function sendTelegramNotification($code, $stat, $scanPath)
+{
+    $icons  = array(0 => "\xE2\x9C\x85", 1 => "\xE2\x9A\xA0\xEF\xB8\x8F", 2 => "\xF0\x9F\x9A\xA8"); // ✅ ⚠️ 🚨
+    $labels = array(0 => 'Clean',        1 => 'Warnings',                   2 => 'Malware detected');
+    $icon   = isset($icons[$code])  ? $icons[$code]  : '?';
+    $label  = isset($labels[$code]) ? $labels[$code] : 'Unknown';
+
+    $lines = array(
+        $icon . ' AI-Bolit: ' . $label,
+        'Path: ' . $scanPath,
+        '',
+        'PHP malware: ' . $stat['php_malware'],
+        'JS viruses: '  . $stat['js_malware'],
+        'Phishing: '    . $stat['phishing'],
+    );
+    if (defined('REPORT_PATH') && defined('REPORT_FILE') && REPORT_FILE) {
+        $lines[] = '';
+        $lines[] = 'Report: ' . REPORT_PATH . DIR_SEPARATOR . REPORT_FILE;
+    }
+
+    $token  = TELEGRAM_BOT_TOKEN;
+    $chatId = TELEGRAM_CHAT_ID;
+
+    if ($token && $chatId) {
+        // --- Telegram ---
+        $mdLines    = $lines;
+        $mdLines[0] = $icon . ' *AI-Bolit: ' . $label . '*';
+        $mdLines[1] = "\xF0\x9F\x93\x81 `" . $scanPath . '`';
+        if (defined('REPORT_PATH') && defined('REPORT_FILE') && REPORT_FILE) {
+            $mdLines[count($mdLines) - 1] = "\xF0\x9F\x93\x84 `" . REPORT_PATH . DIR_SEPARATOR . REPORT_FILE . '`';
+        }
+
+        $apiBase = 'https://api.telegram.org/bot' . $token;
+        $payload = json_encode(array(
+            'chat_id'    => $chatId,
+            'text'       => implode("\n", $mdLines),
+            'parse_mode' => 'Markdown',
+        ));
+        $ctx = stream_context_create(array('http' => array(
+            'method'        => 'POST',
+            'header'        => "Content-Type: application/json\r\nContent-Length: " . strlen($payload) . "\r\n",
+            'content'       => $payload,
+            'timeout'       => 10,
+            'ignore_errors' => true,
+        )));
+        @file_get_contents($apiBase . '/sendMessage', false, $ctx);
+
+        // Send JSON report as a document if available and curl is present
+        $jsonFile = defined('JSON_FILE') && JSON_FILE && is_readable(JSON_FILE) ? JSON_FILE : '';
+        if ($jsonFile && function_exists('curl_init')) {
+            $ch = curl_init($apiBase . '/sendDocument');
+            curl_setopt_array($ch, array(
+                CURLOPT_POST           => true,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT        => 30,
+                CURLOPT_POSTFIELDS     => array(
+                    'chat_id'  => $chatId,
+                    'document' => new CURLFile($jsonFile),
+                    'caption'  => 'AI-Bolit JSON report',
+                ),
+            ));
+            curl_exec($ch);
+            curl_close($ch);
+        }
+        return;
+    }
+
+    // --- Email fallback ---
+    $email = NOTIFY_EMAIL;
+    if (!$email || !function_exists('mail')) {
+        return;
+    }
+    $from    = NOTIFY_EMAIL_FROM ? NOTIFY_EMAIL_FROM : 'ai-bolit@localhost';
+    $subject = 'AI-Bolit: ' . $label . ' — ' . basename($scanPath);
+    $headers = "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nFrom: " . $from;
+    @mail($email, $subject, implode("\n", $lines), $headers);
+}
 
 function Quarantine() {
     if (!file_exists(DOUBLECHECK_FILE)) {
