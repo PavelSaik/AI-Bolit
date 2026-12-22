@@ -9,7 +9,7 @@
 //
 // This fork is maintained by Pavel Sayk — ya@palpalych.ru — https://palpalych.ru/
 ///////////////////////////////////////////////////////////////////////////
-define('AI_VERSION', '1.0.0');
+define('AI_VERSION', '1.0.1');
 
 if (PHP_SAPI === 'cli' && $argc === 2 && $argv[1] === '--version') {
     echo 'AI-Bolit ' . AI_VERSION . PHP_EOL;
@@ -281,15 +281,15 @@ if (LANG == 'RU') {
     define('AI_STR_072', 'Рекламных ссылок и кодов');
     define('AI_STR_073', 'Пустых ссылок');
     define('AI_STR_074', 'Сводный отчет');
-    define('AI_STR_075', 'Сканер бесплатный только для личного некоммерческого использования. Информация по <a href="https://revisium.com/ai/faq.php#faq11" target=_blank>коммерческой лицензии</a> (пункт №11). <a href="https://revisium.com/images/mini_aibolit.jpg">Авторское свидетельство</a> о гос. регистрации в РосПатенте №2012619254 от 12 октября 2012 г.');
+    define('AI_STR_075', 'Сканер бесплатный только для личного некоммерческого использования.');
     
     $tmp_str = <<<HTML_FOOTER
    <div class="disclaimer"><span class="vir">[!]</span> Отказ от гарантий: невозможно гарантировать обнаружение всех вредоносных скриптов. Поэтому разработчик сканера не несет ответственности за возможные последствия работы сканера AI-Bolit или неоправданные ожидания пользователей относительно функциональности и возможностей.
    </div>
    <div class="thanx">
-      Замечания и предложения по работе скрипта, а также не обнаруженные вредоносные скрипты вы можете присылать на <a href="mailto:ai@revisium.com">ai@revisium.com</a>.<br/>
-      Также будем чрезвычайно благодарны за любые упоминания сканера AI-Bolit на вашем сайте, в блоге, среди друзей, знакомых и клиентов. <br/>Ссылку можно поставить на страницу <a href="https://revisium.com/ai/">https://revisium.com/ai/</a>.<br/> 
-     <p>Получить консультацию или задать вопросы можно по email <a href="mailto:ai@revisium.com">ai@revisium.com</a>.</p> 
+      Замечания и предложения по работе скрипта, а также не обнаруженные вредоносные скрипты вы можете присылать на <a href="mailto:ya@palpalych.ru">ya@palpalych.ru</a>.<br/>
+      Также будем чрезвычайно благодарны за любые упоминания сканера AI-Bolit на вашем сайте, в блоге, среди друзей, знакомых и клиентов. <br/>Ссылку можно поставить на страницу <a href="https://palpalych.ru/">https://palpalych.ru/</a>.<br/> 
+     <p>Получить консультацию или задать вопросы можно по email <a href="mailto:ya@palpalych.ru">ya@palpalych.ru</a>.</p> 
 	</div>
 HTML_FOOTER;
     
@@ -297,7 +297,7 @@ HTML_FOOTER;
     define('AI_STR_077', "Подозрительные параметры времени изменения файла");
     define('AI_STR_078', "Подозрительные атрибуты файла");
     define('AI_STR_079', "Подозрительное местоположение файла");
-    define('AI_STR_080', "Обращаем внимание, что обнаруженные файлы не всегда являются вирусами и хакерскими скриптами. Сканер минимизирует число ложных обнаружений, но это не всегда возможно, так как найденный фрагмент может встречаться как во вредоносных скриптах, так и в обычных.<p>Для диагностического сканирования без ложных срабатываний мы разработали специальную версию <u><a href=\"https://revisium.com/ru/blog/ai-bolit-4-ISP.html\" target=_blank style=\"background: none; color: #303030\">сканера для хостинг-компаний</a></u>.");
+    define('AI_STR_080', "Обращаем внимание, что обнаруженные файлы не всегда являются вирусами и хакерскими скриптами. Сканер минимизирует число ложных обнаружений, но это не всегда возможно, так как найденный фрагмент может встречаться как во вредоносных скриптах, так и в обычных.");
     define('AI_STR_081', "Уязвимости в скриптах");
     define('AI_STR_082', "Добавленные файлы");
     define('AI_STR_083', "Измененные файлы");
@@ -1967,7 +1967,8 @@ HELP;
     
     $l_SuffixReport = str_replace('/var/www', '', $defaults['path']);
     $l_SuffixReport = str_replace('/home', '', $l_SuffixReport);
-    $l_SuffixReport = preg_replace('#[/\\\.\s]#', '_', $l_SuffixReport);
+    // Windows forbids : * ? " < > | in filenames; ":" also creates an NTFS alternate data stream.
+    $l_SuffixReport = preg_replace('#[/\\\\.\\s:<>"|?*]#', '_', $l_SuffixReport);
     $l_SuffixReport .= "-" . rand(1, 999999);
     
     if ((isset($options['report']) AND ($report = $options['report']) !== false) OR (isset($options['r']) AND ($report = $options['r']) !== false)) {
@@ -4515,7 +4516,7 @@ if (!AI_HOSTER) {
         $l_Result .= '<div class="note_vir">' . AI_STR_081 . ' (' . count($g_Vulnerable) . ')</div><div class="crit">';
         foreach ($g_Vulnerable as $l_Item) {
             $l_Result .= '<li>' . makeSafeFn($g_Structure['n'][$l_Item['ndx']], true) . ' - ' . $l_Item['id'] . '</li>';
-            $l_PlainResult .= '[VULNERABILITY] ' . replacePathArray($g_Structure['n'][$l_Item['ndx']]) . ' - ' . $l_Item['id'] . "\n";
+            $l_PlainResult .= '[VULNERABILITY] ' . $g_AddPrefix . str_replace($g_NoPrefix, '', $g_Structure['n'][$l_Item['ndx']]) . ' - ' . $l_Item['id'] . "\n";
         }
         
         $l_Result .= '</div><p>' . PHP_EOL;
